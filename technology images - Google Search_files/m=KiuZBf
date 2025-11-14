@@ -1,0 +1,8 @@
+this._s=this._s||{};(function(_){var window=this;
+try{
+_.t("KiuZBf");
+_.cf(_.R1a,class extends _.co{static Sa(){return{service:{eD:_.Vu}}}constructor(a){super();this.eD=a.service.eD}isAvailable(){return this.eD.isAvailable()}isInBasicMode(){return this.eD.isInBasicMode()}async enterBasicMode(a){try{_.y(await _.y(this.eD.enterBasicMode(a)))}finally{_.y()}}async exitBasicMode(a){try{_.y(await _.y(this.eD.exitBasicMode(a)))}finally{_.y()}}async restoreToPreviousState(a){try{_.y(await _.y(this.eD.restoreToPreviousState(a)))}finally{_.y()}}});
+_.v();
+}catch(e){_._DumpException(e)}
+})(this._s);
+// Google Inc.

@@ -1,0 +1,1367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>News & Events | Mehran University of Engineering & Technology</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary: #1a365d;
+            --secondary: #e53e3e;
+            --light: #f7fafc;
+            --dark: #2d3748;
+            --gray: #718096;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f8f9fa;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header Styles */
+        header {
+            background-color: #fff;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .top-bar {
+            background-color: var(--primary);
+            color: white;
+            padding: 8px 0;
+            font-size: 14px;
+        }
+        
+        .top-bar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-weight: bold;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo img {
+            height: 40px;
+        }
+        
+        .contact-info {
+            display: flex;
+            gap: 20px;
+        }
+        
+        .main-nav {
+            padding: 15px 0;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: color 0.3s;
+            padding: 5px 10px;
+            border-radius: 4px;
+        }
+        
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--primary);
+            background-color: rgba(26, 54, 93, 0.1);
+        }
+        
+        /* Breadcrumb */
+        .breadcrumb {
+            background-color: #e9ecef;
+            padding: 10px 0;
+            font-size: 14px;
+        }
+        
+        .breadcrumb a {
+            color: var(--gray);
+            text-decoration: none;
+        }
+        
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+        
+        /* Page Header */
+        .page-header {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), 
+                        url(newsletter-table-cropped.png);
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 200px 0;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .page-header h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+        
+        .page-header p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        /* Filter Section */
+        .filter-section {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 30px;
+        }
+        
+        .filter-section h2 {
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+        
+        .filter-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .filter-btn {
+            padding: 8px 16px;
+            background: var(--light);
+            border: 1px solid #e2e8f0;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .filter-btn:hover, .filter-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        
+        /* News Grid */
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .news-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .news-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .news-image {
+            height: 200px;
+            overflow: hidden;
+        }
+        
+        .news-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .news-card:hover .news-image img {
+            transform: scale(1.05);
+        }
+        
+        .news-content {
+            padding: 20px;
+        }
+        
+        .news-category {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            margin-bottom: 10px;
+        }
+        
+        .news-title {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+        
+        .news-date {
+            color: var(--gray);
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+        
+        .news-excerpt {
+            color: var(--gray);
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+        
+        .read-more {
+            display: inline-block;
+            color: var(--primary);
+            font-weight: 500;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .read-more:hover {
+            color: var(--secondary);
+        }
+        
+        /* Load More Button */
+        .load-more-container {
+            text-align: center;
+            margin: 40px 0;
+        }
+        
+        .load-more {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 4px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        
+        .load-more:hover {
+            background: #2d4a7c;
+        }
+        
+        .load-more:disabled {
+            background: var(--gray);
+            cursor: not-allowed;
+        }
+        
+        /* Events Section */
+        .events-section {
+            margin-top: 60px;
+        }
+        
+        .section-title {
+            color: var(--primary);
+            margin-bottom: 30px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--primary);
+        }
+        
+        .events-tabs {
+            display: flex;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        
+        .tab-btn {
+            padding: 10px 20px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+            color: var(--gray);
+            transition: all 0.3s;
+            border-bottom: 3px solid transparent;
+        }
+        
+        .tab-btn.active {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+        }
+        
+        .events-list {
+            display: none;
+        }
+        
+        .events-list.active {
+            display: block;
+        }
+        
+        .event-item {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            margin-bottom: 15px;
+            display: flex;
+            gap: 20px;
+        }
+        
+        .event-date {
+            background: var(--primary);
+            color: white;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            min-width: 80px;
+        }
+        
+        .event-day {
+            font-size: 24px;
+            font-weight: bold;
+            line-height: 1;
+        }
+        
+        .event-month {
+            font-size: 14px;
+            text-transform: uppercase;
+        }
+        
+        .event-details h3 {
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+        
+        .event-details p {
+            color: var(--gray);
+            margin-bottom: 10px;
+        }
+        
+        .event-location {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            color: var(--gray);
+            font-size: 14px;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--primary);
+            color: white;
+            padding: 40px 0;
+            margin-top: 60px;
+        }
+        
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+        
+        .footer-section {
+            flex: 1;
+            min-width: 250px;
+        }
+        
+        .footer-section h3 {
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a {
+            color: #cbd5e0;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: white;
+        }
+        
+        .copyright {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #2d4a7c;
+            color: #cbd5e0;
+            font-size: 14px;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .top-bar .container {
+                flex-direction: column;
+                gap: 10px;
+                text-align: center;
+            }
+            
+            .nav-links {
+                flex-wrap: wrap;
+                gap: 15px;
+                justify-content: center;
+            }
+            
+            .page-header h1 {
+                font-size: 2.2rem;
+            }
+            
+            .event-item {
+                flex-direction: column;
+            }
+            
+            .event-date {
+                align-self: flex-start;
+            }
+        }
+        .newsletter-section {
+  display: flex;
+  gap: 40px;
+  padding: 40px;
+  align-items: flex-start;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* LEFT MENU */
+.sidebar {
+  width: 220px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.drop-btn {
+  width: 100%;
+  padding: 10px;
+  background: white;
+  border: 1px solid #ccc;
+  cursor: pointer;
+  text-align: left;
+}
+
+.drop-content {
+  display: none;
+  flex-direction: column;
+  background: #f4f4f4;
+  border: 1px solid #ccc;
+}
+
+.dropdown:hover .drop-content {
+  display: flex;
+}
+
+.drop-content a {
+  padding: 8px 12px;
+  color: black;
+  text-decoration: none;
+}
+
+.drop-content a:hover {
+  background: #ddd;
+}
+
+/* MIDDLE CONTENT */
+.news-content {
+  max-width: 400px;
+}
+
+.news-content h2 {
+  font-size: 28px;
+  margin-bottom: 10px;
+}
+
+.slide-btn {
+  display: inline-block;
+  padding: 10px 20px;
+  background: #003950;
+  color: white;
+  text-decoration: none;
+  border-radius: 4px;
+  margin-top: 15px;
+}
+
+/* RIGHT IMAGE */
+.news-image img {
+  width: 240px;
+  border-radius: 6px;
+}
+
+/* ---------------- RESPONSIVE ---------------- */
+@media (max-width: 768px) {
+  .newsletter-section {
+    flex-direction: column;
+    padding: 20px;
+  }
+
+  .sidebar {
+    width: 100%;
+  }
+
+  .news-image img {
+    width: 100%;
+    max-width: 260px;
+  }
+}
+/* Footer style */
+.footer {
+  background-color: #002b5b; 
+  color: #fff;
+  padding: 40px 80px;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.footer-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.footer-logo {
+  width: 70px;
+  height: 70px;
+}
+
+.footer-title h3 {
+  margin: 0;
+  font-size: 1.3rem;
+  letter-spacing: 1px;
+  color: #fff;
+}
+
+.footer-title p {
+  margin: 0;
+  font-size: 0.8rem;
+  color: #f5c9c9;
+}
+
+.footer-social a {
+  color: #fff;
+  font-size: 1.1rem;
+  margin-left: 15px;
+  border: 1px solid #fff;
+  padding: 8px 10px;
+  border-radius: 20%;
+  transition: all 0.3s ease;
+}
+
+.footer-social a:hover {
+  background-color: #fff;
+  color: #641320;
+}
+
+.footer hr {
+  border: none;
+  border-top: 1px solid rgba(255,255,255,0.3);
+  margin: 25px 0;
+}
+
+.footer-links {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 15px;
+}
+
+.footer-links .col a {
+  display: block;
+  color: #f5f5f5;
+  text-decoration: none;
+  font-size: 0.9rem;
+  margin-bottom: 8px;
+  transition: color 0.3s ease;
+}
+
+.footer-links .col a:hover {
+  color: #ffd27f;
+}
+
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  font-size: 0.9rem;
+  color: #f1f1f1;
+}
+
+.footer-bottom p {
+  margin: 6px 0;
+}
+
+@media (max-width: 768px) {
+  .footer {
+    padding: 30px 40px;
+  }
+  .footer-top {
+    flex-direction: column;
+    text-align: center;
+  }
+  .footer-bottom {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+/* NAVBAR BACKGROUND */
+.muet-header {
+  background: #00294d;
+  padding: 8px 20px;
+  width: 100%;
+  box-sizing: border-box;
+
+  /* FIXED NAVBAR */
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 999;
+}
+
+
+/* NAV CONTAINER */
+.muet-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* LOGO AREA */
+.logo-area {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo-area img {
+  width: 60px;
+}
+
+.logo-text {
+  color: white;
+  font-size: 17px;
+  line-height: 1.2;
+}
+
+/* MENU */
+.nav-menu {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-menu li a {
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 15px;
+  position: relative;
+  padding-bottom: 4px;
+}
+
+/* ▼ Arrow spacing */
+.nav-menu li span {
+  font-size: 12px;
+  margin-left: 4px;
+}
+
+
+.nav-menu li a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 0;
+  height: 2px;
+  background: #4db8ff;
+  transition: 0.3s;
+}
+
+.nav-menu li a:hover::after {
+  width: 100%;
+}
+
+/* MOBILE MENU BUTTON */
+.hamburger {
+  display: none;
+  font-size: 28px;
+  color: white;
+  cursor: pointer;
+}
+
+/* -------------------- MOBILE RESPONSIVE -------------------- */
+
+@media (max-width: 900px) {
+  .nav-menu {
+    display: none;
+    position: absolute;
+    top: 70px;
+    right: 0;
+    background: #00294d;
+    flex-direction: column;
+    width: 200px;
+    padding: 20px 10px;
+    border-left: 1px solid #0d3c63;
+  }
+
+  .hamburger {
+    display: block;
+  }
+}
+
+/* SHOW MENU WHEN ACTIVE (JS WILL TOGGLE THIS CLASS) */
+.nav-menu.active {
+  display: flex;
+}
+
+
+    </style>
+</head>
+<body>
+    <header class="muet-header">
+  <nav class="muet-nav">
+    <div class="logo-area">
+      <img src="images.png" alt="MUET Logo">
+      <div class="logo-text">
+        <strong>MEHRAN UNIVERSITY</strong><br>
+        OF ENGINEERING & TECHNOLOGY<br>
+        JAMSHORO, PAKISTAN
+      </div>
+    </div>
+
+    <ul class="nav-menu">
+      <li><a href="home page.html">Home<span>▾</span></a></li>
+      <li><a href="research.html">Research <span>▾</span></a></li>
+      <li><a href="#">Academics <span>▾</span></a></li>
+      <li><a href="#">Admissions <span>▾</span></a></li>
+      <li><a href="#">Students <span>▾</span></a></li>
+      <li><a href="#">Outreach <span>▾</span></a></li>
+    </ul>
+
+    <div class="hamburger">☰</div>
+  </nav>
+</header>
+      <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>News & Events</h1>
+            <p>Stay updated with the latest news, research breakthroughs, and upcoming events at MUET</p>
+        </div>
+    </section>
+    <section class="newsletter-section">
+  <!-- Left Sidebar Menu -->
+  <div class="sidebar">
+    <div class="dropdown">
+      <a href="https://www.muet.edu.pk/about">
+      <button class="drop-btn">Explore</button></a>
+    </div>
+
+    <div class="dropdown">
+      <a href="https://www.muet.edu.pk/about">
+      <button class="drop-btn">Our University ▾</button></a>
+      <div class="drop-content">
+      </div>
+    </div>
+
+    <div class="dropdown">
+      <a href="https://www.muet.edu.pk/about/management">
+      <button class="drop-btn">Management ▾</button></a>
+      <div class="drop-content">
+      </div>
+    </div>
+
+    <div class="dropdown">
+      <a href="news ans events.html">
+      <button class="drop-btn">News & Events ▾</button></a>
+      <div class="drop-content">
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Newsletter Content -->
+  <div class="news-content">
+    <h2>Newsletter</h2>
+    <p>
+      Mehran University Newsletter is a Quarterly Publication from  
+      Media & Publications Office
+    </p>
+
+    <a href="https://www.slideshare.net/MehranUET/" class="slide-btn">Read on Slideshare →</a>
+  </div>
+
+  <!-- Image -->
+  <div class="news-image">
+    <img src="newsletter-table-cropped.png" alt="Newsletter Image">
+  </div>
+</section>
+
+    
+    <!-- Main Content -->
+    <div class="container">
+        <!-- News Section -->
+        <section class="news-section">
+            <div class="filter-section">
+                <h2>Filter by Category</h2>
+                <div class="filter-options">
+                    <button class="filter-btn active" data-category="all">All News</button>
+                    <button class="filter-btn" data-category="ai">Artificial Intelligence</button>
+                    <button class="filter-btn" data-category="tech">Technology</button>
+                    <button class="filter-btn" data-category="research">Research</button>
+                    <button class="filter-btn" data-category="campus">Campus Life</button>
+                    <button class="filter-btn" data-category="awards">Awards</button>
+                </div>
+            </div>
+            
+            <div class="news-grid" id="newsGrid">
+                <!-- News items will be loaded here by JavaScript -->
+            </div>
+            
+            <div class="load-more-container">
+                <button class="load-more" id="loadMoreBtn">Load More News</button>
+            </div>
+        </section>
+        
+        <!-- Events Section -->
+        <section class="events-section">
+            <h2 class="section-title">University Events</h2>
+            
+            <div class="events-tabs">
+                <button class="tab-btn active" data-tab="upcoming">Upcoming Events</button>
+                <button class="tab-btn" data-tab="past">Past Events</button>
+            </div>
+            
+            <div class="events-list active" id="upcomingEvents">
+                <!-- Upcoming events will be loaded here by JavaScript -->
+            </div>
+            
+            <div class="events-list" id="pastEvents">
+                <!-- Past events will be loaded here by JavaScript -->
+            </div>
+        </section>
+    </div>
+    
+    <footer class="footer">
+  <div class="footer-top">
+    <div class="footer-brand">
+      <img src="images.png" alt="MUET Logo" class="footer-logo" />
+      <div class="footer-title">
+        <h3>MEHRAN UNIVERSITY</h3>
+        <p>OF ENGINEERING & TECHNOLOGY<br>JAMSHORO, PAKISTAN</p>
+      </div>
+    </div>
+
+    <div class="footer-social">
+      <a href="https://www.facebook.com/muet.pk"><i class="fab fa-facebook-f"></i></a>
+      <a href="https://www.linkedin.com/school/muet/?originalSubdomain=pk"><i class="fab fa-linkedin-in"></i></a>
+      <a href="https://www.instagram.com/muetpk/"><i class="fab fa-instagram"></i></a>
+    </div>
+  </div>
+
+  <hr>
+
+  <div class="footer-links">
+    <div class="col">
+      <a href="about.html">About</a>
+      <a href="https://www.muet.edu.pk/academics">Academics</a>
+      <a href="https://www.muet.edu.pk/admissions">Admissions</a>
+      <a href="https://www.muet.edu.pk/research">Research</a>
+      <a href="https://www.muet.edu.pk/students">Students</a>
+      <a href="https://www.muet.edu.pk/outreach">Outreach</a>
+    </div>
+    <div class="col">
+      <a href="https://www.muet.edu.pk/admissions/undergraduate-programs">Undergraduate Programs</a>
+      <a href="https://www.muet.edu.pk/admissions/postgraduate-programs">Postgraduate Programs</a>
+      <a href="https://www.muet.edu.pk/admissions/it-training-programs">IT Training Programs</a>
+    </div>
+    <div class="col">
+      <a href="https://www.muet.edu.pk/research/interdisciplinary-research">Interdisciplinary Research</a>
+      <a href="https://www.muet.edu.pk/research/research-journals">Research Journals</a>
+      <a href="https://www.muet.edu.pk/research/conferences">International Conferences</a>
+      <a href="https://www.muet.edu.pk/research/research-centers">Research Centers</a>
+      <a href="https://www.muet.edu.pk/research/research-groups">Research Groups</a>
+    </div>
+    <div class="col">
+      <a href="https://site.muet.edu.pk/muet-harassment-complaint-cell-hcc">Harassment Complaint ↗</a>
+      <a href="index.html">MUET Khairpur Mir’s</a>
+      <a href="https://sfao.muet.edu.pk/pages/home.php">Financial Aid</a>
+      <a href="https://site.muet.edu.pk/tender-notices">Tender Notices ↗</a>
+    </div>
+  </div>
+
+  <hr>
+
+  <div class="footer-bottom">
+    <p><strong>University Phone Numbers:</strong> +92 (22) 2772250–73</p>
+    <p>©2025 Mehran UET, Jamshoro, 76062, Sindh, Pakistan.</p>
+  </div>
+</footer>
+
+
+    <script>
+      const btn = document.querySelector(".hamburger");
+  const menu = document.querySelector(".nav-menu");
+
+  btn.addEventListener("click", () => {
+    menu.classList.toggle("active");
+  });
+        // News data (would typically come from a JSON file)
+        const newsData = [
+            {
+                id: 1,
+                title: "MUET Researchers Develop AI-Powered Water Quality Monitoring System",
+                excerpt: "A team of researchers from the Department of Computer Systems Engineering has developed an innovative AI system for real-time water quality monitoring.",
+                category: "ai",
+                date: "2025-03-15",
+                image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: 2,
+                title: "New Technology Innovation Center Inaugurated at MUET",
+                excerpt: "The university has inaugurated a state-of-the-art Technology Innovation Center to foster entrepreneurship and innovation among students.",
+                category: "tech",
+                date: "2025-03-10",
+                image:
+            },
+            {
+                id: 3,
+                title: "MUET Partners with Industry Leaders for Research Collaboration",
+                excerpt: "The university has signed memoranda of understanding with several industry partners to enhance research collaboration and student internships.",
+                category: "research",
+                date: "2025-03-05",
+                image: ""
+            },
+            {
+                id: 4,
+                title: "Annual Cultural Festival Attracts Thousands of Participants",
+                excerpt: "The three-day cultural festival showcased the diverse talents of MUET students with performances, exhibitions, and competitions.",
+                category: "campus",
+                date: "2025-02-28",
+                image: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: 5,
+                title: "MUET Faculty Member Receives Prestigious Research Award",
+                excerpt: "Dr. Aisha Khan from the Department of Electrical Engineering has been honored with the National Research Excellence Award for her work in renewable energy.",
+                category: "awards",
+                date: "2025-02-20",
+                image: "https://images.unsplash.com/photo-1576086213369-97a306d36557?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: 6,
+                title: "AI Research Lab Expands with New Equipment Grant",
+                excerpt: "The Artificial Intelligence Research Lab has received a significant equipment grant to expand its capabilities in machine learning research.",
+                category: "ai",
+                date: "2025-02-15",
+                image: "news2.jpg"
+            },
+            {
+                id: 7,
+                title: "New Cybersecurity Program Launched at MUET",
+                excerpt: "The university has launched a new undergraduate program in Cybersecurity to address the growing demand for professionals in this field.",
+                category: "tech",
+                date: "2025-02-10",
+                image: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: 8,
+                title: "MUET Research Team Publishes Groundbreaking Paper in International Journal",
+                excerpt: "A research team from the Department of Civil Engineering has published a groundbreaking paper on sustainable construction materials.",
+                category: "research",
+                date: "2025-02-05",
+                image: "https://images.unsplash.com/photo-1581093458791-8a6a5d665e96?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: 9,
+                title: "Student Hackathon Attracts Record Participation",
+                excerpt: "Over 300 students participated in the annual 48-hour hackathon, developing innovative solutions to real-world problems.",
+                category: "campus",
+                date: "2025-01-28",
+                image: "https://images.unsplash.com/photo-1535223289827-42f1e9919769?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: 10,
+                title: "MUET Wins National Engineering Competition",
+                excerpt: "A team of MUET students has won first place in the National Engineering Design Competition for their innovative water purification system.",
+                category: "awards",
+                date: "2025-01-20",
+                image: "https://images.unsplash.com/photo-1560472354-b33ff0c44a43?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: 11,
+                title: "AI Ethics Workshop Draws International Experts",
+                excerpt: "MUET hosted a two-day workshop on AI ethics with participation from international experts and industry leaders.",
+                category: "ai",
+                date: "2025-01-15",
+                image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: 12,
+                title: "New Robotics Lab Equipped with Advanced Technology",
+                excerpt: "The Department of Mechanical Engineering has established a new robotics lab with state-of-the-art equipment for research and education.",
+                category: "tech",
+                date: "2025-01-10",
+                image: "https://images.unsplash.com/photo-1485827404703-89b55fcc595e?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: 13,
+                title: "MUET Researchers Develop Sustainable Energy Solution",
+                excerpt: "A research team has developed an innovative solar energy storage system that could revolutionize renewable energy applications.",
+                category: "research",
+                date: "2025-01-05",
+                image: "news1.png"
+            },
+            {
+                id: 14,
+                title: "Sports Week Concludes with Exciting Finals",
+                excerpt: "The annual Sports Week concluded with exciting finals in various disciplines, promoting physical fitness and sportsmanship.",
+                category: "campus",
+                date: "2024-12-20",
+                image: "news1.png"
+            },
+            {
+                id: 15,
+                title: "Faculty Member Honored with Teaching Excellence Award",
+                excerpt: "Dr. Muhammad Ali from the Department of Chemical Engineering has received the University Teaching Excellence Award.",
+                category: "awards",
+                date: "2024-12-15",
+                image: "https://images.unsplash.com/photo-1606761568499-6d2451b23c66?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: 16,
+                title: "AI Applications in Agriculture Research Project Launched",
+                excerpt: "A new research project exploring AI applications in precision agriculture has been launched with funding from the Ministry of Science.",
+                category: "ai",
+                date: "2024-12-10",
+                image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: 17,
+                title: "Blockchain Technology Workshop for Students",
+                excerpt: "The Computer Science Department organized a workshop on blockchain technology, attracting over 200 students.",
+                category: "tech",
+                date: "2024-12-05",
+                image: "https://images.unsplash.com/photo-1639762681485-074b7f938ba0?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: 18,
+                title: "International Research Collaboration on Climate Change",
+                excerpt: "MUET has entered into a research collaboration with a European university to study climate change impacts on coastal areas.",
+                category: "research",
+                date: "2024-11-28",
+                image: "news1.png"
+            },
+            {
+                id: 19,
+                title: "MUET Alumni Reunion Attracts Graduates from Around the World",
+                excerpt: "The annual alumni reunion brought together graduates from various batches, fostering networking and reminiscing.",
+                category: "campus",
+                date: "2024-11-20",
+                image: "https://images.unsplash.com/photo-1541336032412-2048a678540d?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: 20,
+                title: "Student Team Wins International Engineering Design Competition",
+                excerpt: "A team of MUET students has won the International Engineering Design Competition held in Singapore.",
+                category: "awards",
+                date: "2024-11-15",
+                image: "https://images.unsplash.com/photo-1553877522-43269d4ea984?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+            }
+        ];
+
+        // Events data
+        const eventsData = {
+            upcoming: [
+                {
+                    id: 1,
+                    title: "Open Day 2025",
+                    date: "2025-04-15",
+                    location: "Main Campus",
+                    description: "Annual Open Day for prospective students and their families to explore MUET facilities and programs."
+                },
+                {
+                    id: 2,
+                    title: "International Conference on Sustainable Energy",
+                    date: "2025-05-20",
+                    location: "Conference Hall",
+                    description: "A three-day international conference bringing together experts in sustainable energy technologies."
+                },
+                {
+                    id: 3,
+                    title: "Graduation Ceremony 2025",
+                    date: "2025-06-10",
+                    location: "Convocation Hall",
+                    description: "Annual graduation ceremony to celebrate the achievements of the graduating class."
+                }
+            ],
+            past: [
+                {
+                    id: -4,
+                    title: "Research Symposium 2024",
+                    date: "2024-11-10",
+                    location: "Academic Block",
+                    description: "Annual research symposium showcasing student and faculty research projects."
+                },
+                {
+                    id: 5,
+                    title: "Industry-Academia Linkage Conference",
+                    date: "2024-10-05",
+                    location: "Conference Hall",
+                    description: "Conference focused on strengthening ties between industry and academia."
+                },
+                {
+                    id: 6,
+                    title: "Cultural Festival 2024",
+                    date: "2024-09-20",
+                    location: "Student Center",
+                    description: "Three-day cultural festival celebrating the diverse cultures of MUET students."
+                }
+            ]
+        };
+
+        // DOM elements
+        const newsGrid = document.getElementById('newsGrid');
+        const loadMoreBtn = document.getElementById('loadMoreBtn');
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const tabBtns = document.querySelectorAll('.tab-btn');
+        const upcomingEvents = document.getElementById('upcomingEvents');
+        const pastEvents = document.getElementById('pastEvents');
+
+        // State variables
+        let currentPage = 1;
+        const itemsPerPage = 5;
+        let currentCategory = 'all';
+        let filteredNews = [...newsData];
+
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', function() {
+            displayNews();
+            displayEvents();
+            setupEventListeners();
+        });
+
+        // Set up event listeners
+        function setupEventListeners() {
+            // Load more button
+            loadMoreBtn.addEventListener('click', loadMoreNews);
+            
+            // Filter buttons
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    // Update active filter
+                    filterBtns.forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // Filter news
+                    currentCategory = this.getAttribute('data-category');
+                    filterNews();
+                });
+            });
+            
+            // Tab buttons
+            tabBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    // Update active tab
+                    tabBtns.forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // Show corresponding events
+                    const tab = this.getAttribute('data-tab');
+                    document.querySelectorAll('.events-list').forEach(list => {
+                        list.classList.remove('active');
+                    });
+                    document.getElementById(tab + 'Events').classList.add('active');
+                });
+            });
+        }
+
+        // Display news items
+        function displayNews() {
+            const startIndex = 0;
+            const endIndex = currentPage * itemsPerPage;
+            const newsToShow = filteredNews.slice(startIndex, endIndex);
+            
+            newsGrid.innerHTML = '';
+            
+            if (newsToShow.length === 0) {
+                newsGrid.innerHTML = '<p>No news found for the selected category.</p>';
+                loadMoreBtn.disabled = true;
+                return;
+            }
+            
+            newsToShow.forEach(news => {
+                const newsCard = document.createElement('div');
+                newsCard.className = 'news-card';
+                
+                const categoryClass = getCategoryClass(news.category);
+                
+                newsCard.innerHTML = `
+                    <div class="news-image">
+                        <img src="${news.image}" alt="${news.title}">
+                    </div>
+                    <div class="news-content">
+                        <span class="news-category ${categoryClass}">${formatCategory(news.category)}</span>
+                        <h3 class="news-title">${news.title}</h3>
+                        <div class="news-date">${formatDate(news.date)}</div>
+                        <p class="news-excerpt">${news.excerpt}</p>
+                        <a href="#" class="read-more">Read More</a>
+                    </div>
+                `;
+                
+                newsGrid.appendChild(newsCard);
+            });
+            
+            // Disable load more button if all news are displayed
+            if (endIndex >= filteredNews.length) {
+                loadMoreBtn.disabled = true;
+                loadMoreBtn.textContent = 'No More News';
+            } else {
+                loadMoreBtn.disabled = false;
+                loadMoreBtn.textContent = 'Load More News';
+            }
+        }
+
+        // Load more news
+        function loadMoreNews() {
+            currentPage++;
+            displayNews();
+        }
+
+        // Filter news by category
+        function filterNews() {
+            currentPage = 1;
+            
+            if (currentCategory === 'all') {
+                filteredNews = [...newsData];
+            } else {
+                filteredNews = newsData.filter(news => news.category === currentCategory);
+            }
+            
+            displayNews();
+        }
+
+        // Display events
+        function displayEvents() {
+            // Upcoming events
+            upcomingEvents.innerHTML = '';
+            eventsData.upcoming.forEach(event => {
+                const eventDate = new Date(event.date);
+                const eventItem = document.createElement('div');
+                eventItem.className = 'event-item';
+                
+                eventItem.innerHTML = `
+                    <div class="event-date">
+                        <div class="event-day">${eventDate.getDate()}</div>
+                        <div class="event-month">${eventDate.toLocaleString('default', { month: 'short' })}</div>
+                    </div>
+                    <div class="event-details">
+                        <h3>${event.title}</h3>
+                        <p>${event.description}</p>
+                        <div class="event-location">
+                            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M8 0C4.1 0 1 3.1 1 7C1 12 8 16 8 16C8 16 15 12 15 7C15 3.1 11.9 0 8 0ZM8 9.5C6.6 9.5 5.5 8.4 5.5 7C5.5 5.6 6.6 4.5 8 4.5C9.4 4.5 10.5 5.6 10.5 7C10.5 8.4 9.4 9.5 8 9.5Z" fill="#718096"/>
+                            </svg>
+                            ${event.location}
+                        </div>
+                    </div>
+                `;
+                
+                upcomingEvents.appendChild(eventItem);
+            });
+            
+            // Past events
+            pastEvents.innerHTML = '';
+            eventsData.past.forEach(event => {
+                const eventDate = new Date(event.date);
+                const eventItem = document.createElement('div');
+                eventItem.className = 'event-item';
+                
+                eventItem.innerHTML = `
+                    <div class="event-date">
+                        <div class="event-day">${eventDate.getDate()}</div>
+                        <div class="event-month">${eventDate.toLocaleString('default', { month: 'short' })}</div>
+                    </div>
+                    <div class="event-details">
+                        <h3>${event.title}</h3>
+                        <p>${event.description}</p>
+                        <div class="event-location">
+                            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M8 0C4.1 0 1 3.1 1 7C1 12 8 16 8 16C8 16 15 12 15 7C15 3.1 11.9 0 8 0ZM8 9.5C6.6 9.5 5.5 8.4 5.5 7C5.5 5.6 6.6 4.5 8 4.5C9.4 4.5 10.5 5.6 10.5 7C10.5 8.4 9.4 9.5 8 9.5Z" fill="#718096"/>
+                            </svg>
+                            ${event.location}
+                        </div>
+                    </div>
+                `;
+                
+                pastEvents.appendChild(eventItem);
+            });
+        }
+
+        // Helper functions
+        function formatDate(dateString) {
+            const options = { year: 'numeric', month: 'long', day: 'numeric' };
+            return new Date(dateString).toLocaleDateString('en-US', options);
+        }
+
+        function formatCategory(category) {
+            const categoryMap = {
+                'ai': 'Artificial Intelligence',
+                'tech': 'Technology',
+                'research': 'Research',
+                'campus': 'Campus Life',
+                'awards': 'Awards'
+            };
+            return categoryMap[category] || category;
+        }
+
+        function getCategoryClass(category) {
+            const classMap = {
+                'ai': 'category-ai',
+                'tech': 'category-tech',
+                'research': 'category-research',
+                'campus': 'category-campus',
+                'awards': 'category-awards'
+            };
+            return classMap[category] || '';
+        }
+    </script>
+</body>
+</html>
